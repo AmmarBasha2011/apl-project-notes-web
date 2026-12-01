@@ -1,0 +1,4 @@
+# مشروع APL
+name = "notes-web"
+entry = "خادم.apl"
+libraries = ["httpkit"]

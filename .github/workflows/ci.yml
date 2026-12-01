@@ -1,0 +1,22 @@
+# Runs the app's tests on every push and pull request.
+# APL is fetched from its repository; pin `ref` to a release tag (for example
+# v1.0.0-alpha.10) to keep results stable.
+name: اختبارات
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: AmmarBasha2011/APL
+          ref: main
+          path: .apl-engine
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: تثبيت المكتبات
+        run: python .apl-engine/apl.py مكتبة تحميل httpkit
+      - name: اختبار
+        run: python .apl-engine/apl.py اختبار
